@@ -35,10 +35,24 @@ class CustomUserManager(BaseUserManager):
 
 class CustomUser(AbstractUser):
     username = None
-    email = models.EmailField(unique=True, verbose_name="Email")
-    first_name = models.CharField(max_length=150, blank=False, verbose_name="Имя")
-    last_name = models.CharField(max_length=150, blank=False, verbose_name="Фамилия")
-    middle_name = models.CharField(max_length=150, verbose_name="Отчество")
+    email = models.EmailField(
+        unique=True,
+        verbose_name="Email",
+    )
+    first_name = models.CharField(
+        max_length=150,
+        blank=False,
+        verbose_name="Имя",
+    )
+    last_name = models.CharField(
+        max_length=150,
+        blank=False,
+        verbose_name="Фамилия",
+    )
+    middle_name = models.CharField(
+        max_length=150,
+        verbose_name="Отчество",
+    )
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
